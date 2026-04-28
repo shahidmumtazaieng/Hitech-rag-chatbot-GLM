@@ -1,0 +1,22 @@
+{
+  "sessionId": "hitech_1777366619003_5j5vohsl",
+  "messages": [
+    {
+      "role": "user",
+      "content": "How can I contact you?",
+      "createdAt": "2026-04-28T08:57:14.967Z"
+    },
+    {
+      "role": "assistant",
+      "content": "- 📞 +966 55 501 5798\n- 📧 sales@hitechfence.com\n- 💬 WhatsApp: +966555015798\n- 📍 Building No. 3824, Nira Street, 2nd Industrial Area, Riyadh\n- 🌐 [hitechfence.com](https://www.hitechfence.com)",
+      "metadata": {
+        "intent": "contact_inquiry"
+      },
+      "createdAt": "2026-04-28T08:57:14.967Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [],
+  "createdAt": "2026-04-28T08:57:14.967Z",
+  "lastActiveAt": "2026-04-28T08:57:14.967Z"
+}

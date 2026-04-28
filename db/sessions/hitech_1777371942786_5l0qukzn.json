@@ -1,0 +1,22 @@
+{
+  "sessionId": "hitech_1777371942786_5l0qukzn",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Why should I choose Hitech?",
+      "createdAt": "2026-04-28T10:26:04.389Z"
+    },
+    {
+      "role": "assistant",
+      "content": "**Why Hitech Steel?**\n\n- ✅ **18+ years** — Saudi's leading fence manufacturer\n- ✅ **ISO Certified** & Saudi Aramco approved\n- ✅ Weather-resistant systems for Saudi climate\n- ✅ Full range: chain link, palisade, welded mesh, decorative\n- ✅ In-house powder coating & fabrication\n- ✅ HCIS compliant & Aramco aligned\n\n📞 +966 55 501 5798",
+      "metadata": {
+        "intent": "why_choose"
+      },
+      "createdAt": "2026-04-28T10:26:04.389Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [],
+  "createdAt": "2026-04-28T10:26:04.389Z",
+  "lastActiveAt": "2026-04-28T10:26:04.389Z"
+}

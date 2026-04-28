@@ -1,0 +1,23 @@
+{
+  "sessionId": "test123",
+  "messages": [
+    {
+      "role": "user",
+      "content": "hello",
+      "metadata": {},
+      "createdAt": "2026-04-28T08:24:54.288Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Hi there!",
+      "metadata": {},
+      "createdAt": "2026-04-28T08:24:54.288Z"
+    }
+  ],
+  "facts": [],
+  "metadata": {},
+  "createdAt": "2026-04-28T08:24:54.269Z",
+  "lastActiveAt": "2026-04-28T08:24:54.288Z",
+  "productInterests": [],
+  "intentCounts": {}
+}

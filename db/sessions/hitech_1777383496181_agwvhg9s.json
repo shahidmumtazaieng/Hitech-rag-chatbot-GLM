@@ -1,0 +1,80 @@
+{
+  "sessionId": "hitech_1777383496181_agwvhg9s",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hello",
+      "createdAt": "2026-04-28T13:38:39.530Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Hello! 👋 Welcome to **Hitech Fence & Steel** — Saudi Arabia's leading fence manufacturer.\n\nI can help you with:\n- **Products** — Chain link, palisade, welded mesh, gates & more\n- **Website Links** — I can provide exact page URLs\n- **Contact Info** — Phone, email & location\n\nWhat can I help you with?",
+      "metadata": {
+        "intent": "greeting"
+      },
+      "createdAt": "2026-04-28T13:38:39.530Z"
+    },
+    {
+      "role": "user",
+      "content": "Asalam alkum",
+      "createdAt": "2026-04-28T13:38:50.758Z"
+    },
+    {
+      "role": "assistant",
+      "content": "**Asalam Alaikum!** We offer high-quality **Chain Link Fence** with galvanized and PVC-coated options, available in heights from 1.0m to 3.0m with wire gauge 2.5mm-4.0mm. [Chain Link Fence](https://www.hitechfence.com/chain-link-fence-products).",
+      "metadata": {
+        "intent": "product_inquiry",
+        "product": "Chain Link Fence"
+      },
+      "createdAt": "2026-04-28T13:38:50.758Z"
+    },
+    {
+      "role": "user",
+      "content": "How are you?",
+      "createdAt": "2026-04-28T13:39:05.349Z"
+    },
+    {
+      "role": "assistant",
+      "content": "I'm doing well, thank you! We're ready to help with your fencing needs. Our **Chain Link Fence** offers galvanized and PVC-coated options in heights from 1.0m to 3.0m with wire gauge 2.5mm-4.0mm. [Chain Link Fence](https://www.hitechfence.com/chain-link-fence-products).",
+      "metadata": {
+        "intent": "product_inquiry",
+        "product": "Chain Link Fence"
+      },
+      "createdAt": "2026-04-28T13:39:05.349Z"
+    },
+    {
+      "role": "user",
+      "content": "Looking for the anti drone fence",
+      "createdAt": "2026-04-28T13:40:10.314Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Our **Anti-Drone Fence** provides 3m height physical aerial defense with 100x70mm mesh opening and 2.70mm wire diameter, HCIS SEC-21 compliant for critical infrastructure protection. [Anti-Drone Fence](https://www.hitechfence.com/anti-drone-fence-saudi-arabia).",
+      "metadata": {
+        "intent": "product_inquiry",
+        "product": "Anti-Drone Fence"
+      },
+      "createdAt": "2026-04-28T13:40:10.314Z"
+    },
+    {
+      "role": "user",
+      "content": "Need more deatils about this",
+      "createdAt": "2026-04-28T13:40:40.234Z"
+    },
+    {
+      "role": "assistant",
+      "content": "**Hitech Steel Industries** (Hitech Fence)\n\nHitech Steel Industries is a leading Saudi-based manufacturer of fencing, gates, and steel solutions. We serve security and construction demands across Saudi Arabia with high-quality, locally manufactured products.\n\n**Certifications:** ISO Certified, HCIS Compliant, Saudi Aramco Aligned\n\n📞 +966 55 501 5798 | 📧 sales@hitechfence.com",
+      "metadata": {
+        "intent": "company_inquiry"
+      },
+      "createdAt": "2026-04-28T13:40:40.234Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [
+    "Chain Link Fence",
+    "Anti-Drone Fence"
+  ],
+  "createdAt": "2026-04-28T13:38:39.530Z",
+  "lastActiveAt": "2026-04-28T13:40:40.234Z"
+}

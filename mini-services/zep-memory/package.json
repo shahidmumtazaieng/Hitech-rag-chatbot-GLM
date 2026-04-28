@@ -1,0 +1,9 @@
+{
+  "name": "zep-memory-service",
+  "version": "1.0.0",
+  "description": "Zep Open Source memory service for Hitech Chatbot",
+  "scripts": {
+    "dev": "bun --hot index.ts"
+  },
+  "dependencies": {}
+}

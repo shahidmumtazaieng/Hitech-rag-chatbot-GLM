@@ -1,0 +1,22 @@
+{
+  "sessionId": "test_greeting_1",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Asalam alkum",
+      "createdAt": "2026-04-28T14:01:27.104Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Wa Alaikum Assalam! 🤝 Welcome to **Hitech Fence & Steel** — we're truly honored to have you here!\n\nWe'd love to help you with:\n- 🏗️ **Products** — Chain link, palisade, welded mesh, gates & more\n- 🔗 **Website Links** — Exact product page URLs\n- 📞 **Contact Info** — Phone, email & location\n\nHow may we assist you today?",
+      "metadata": {
+        "intent": "greeting"
+      },
+      "createdAt": "2026-04-28T14:01:27.104Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [],
+  "createdAt": "2026-04-28T14:01:27.104Z",
+  "lastActiveAt": "2026-04-28T14:01:27.104Z"
+}

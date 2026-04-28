@@ -1,0 +1,25 @@
+{
+  "sessionId": "hitech_1777366639633_2dzor7yt",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Tell me about chain link fence",
+      "createdAt": "2026-04-28T08:57:34.198Z"
+    },
+    {
+      "role": "assistant",
+      "content": "**Chain Link Fence** offers high-quality galvanized and PVC-coated options for security, privacy, and yard enclosure, ideal for residential, commercial, and industrial use.  \n[Chain Link Fence](https://www.hitechfence.com/chain-link-fence).",
+      "metadata": {
+        "intent": "product_inquiry",
+        "product": "Chain Link Fence"
+      },
+      "createdAt": "2026-04-28T08:57:34.198Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [
+    "Chain Link Fence"
+  ],
+  "createdAt": "2026-04-28T08:57:34.198Z",
+  "lastActiveAt": "2026-04-28T08:57:34.198Z"
+}

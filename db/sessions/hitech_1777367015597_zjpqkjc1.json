@@ -1,0 +1,79 @@
+{
+  "sessionId": "hitech_1777367015597_zjpqkjc1",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hi",
+      "createdAt": "2026-04-28T09:44:07.121Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Hello! 👋 Welcome to **Hitech Fence & Steel** — Saudi Arabia's leading fence manufacturer.\n\nI can help you with:\n- **Products** — Chain link, palisade, welded mesh, gates & more\n- **Website Links** — I can provide exact page URLs\n- **Contact Info** — Phone, email & location\n\nWhat can I help you with?",
+      "metadata": {
+        "intent": "greeting"
+      },
+      "createdAt": "2026-04-28T09:44:07.121Z"
+    },
+    {
+      "role": "user",
+      "content": "What type of services you guys provides?",
+      "createdAt": "2026-04-28T09:44:39.610Z"
+    },
+    {
+      "role": "assistant",
+      "content": "We provide **fencing solutions** including chain link, welded mesh, palisade, decorative fences, and **services** like powder coating and laser cutting fabrication. [Welded Mesh Fence Solutions](https://www.hitechfence.com/high-quality-welded-mesh-fence-solutions).",
+      "metadata": {
+        "intent": "product_inquiry",
+        "product": "Welded Mesh Fence Solutions"
+      },
+      "createdAt": "2026-04-28T09:44:39.610Z"
+    },
+    {
+      "role": "user",
+      "content": "Can i know more about bow top fence?",
+      "createdAt": "2026-04-28T09:45:25.137Z"
+    },
+    {
+      "role": "assistant",
+      "content": "**Bow Top Fencing** combines safety with aesthetic appeal, ideal for parks, schools, and playgrounds. [Bow Top Fencing](https://www.hitechfence.com/bow-top-fencing).",
+      "metadata": {
+        "intent": "product_inquiry",
+        "product": "Bow Top Fencing"
+      },
+      "createdAt": "2026-04-28T09:45:25.137Z"
+    },
+    {
+      "role": "user",
+      "content": "I'm interested in aramco fence",
+      "createdAt": "2026-04-28T09:46:19.140Z"
+    },
+    {
+      "role": "assistant",
+      "content": "**Aramco Fence** solutions are available through our high-security fencing options including palisade and anti-climb fences. [Palisade Fencing](https://www.hitechfence.com/palisade-fencing).",
+      "metadata": {
+        "intent": "product_inquiry"
+      },
+      "createdAt": "2026-04-28T09:46:19.140Z"
+    },
+    {
+      "role": "user",
+      "content": "Do you offer HCIS fence?",
+      "createdAt": "2026-04-28T09:46:40.845Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Yes, we offer HCIS compliant fencing solutions. [Security Mesh Fence](https://www.hitechfence.com/security-mesh-fence).",
+      "metadata": {
+        "intent": "product_inquiry"
+      },
+      "createdAt": "2026-04-28T09:46:40.845Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [
+    "Welded Mesh Fence Solutions",
+    "Bow Top Fencing"
+  ],
+  "createdAt": "2026-04-28T09:44:07.121Z",
+  "lastActiveAt": "2026-04-28T09:46:40.845Z"
+}

@@ -1,0 +1,22 @@
+{
+  "sessionId": "hitech_1777366934832_qgm4pefa",
+  "messages": [
+    {
+      "role": "user",
+      "content": "whats your high ranked products",
+      "createdAt": "2026-04-28T09:02:55.001Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Our top-ranked products include **Welded Mesh Fence 3D50**, **Palisade Fencing**, and **Anti-Climb Fence** for security applications. We also offer high-demand **Ornamental Fence** and **Sliding Gates** for premium projects.",
+      "metadata": {
+        "intent": "general_inquiry"
+      },
+      "createdAt": "2026-04-28T09:02:55.001Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [],
+  "createdAt": "2026-04-28T09:02:55.001Z",
+  "lastActiveAt": "2026-04-28T09:02:55.001Z"
+}

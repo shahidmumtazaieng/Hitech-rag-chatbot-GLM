@@ -1,0 +1,35 @@
+{
+  "sessionId": "hitech_1777366885100_fmscw4yr",
+  "messages": [
+    {
+      "role": "user",
+      "content": "anyone here?",
+      "createdAt": "2026-04-28T09:01:42.469Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Hello! 👋 Welcome to **Hitech Fence & Steel** — Saudi Arabia's leading fence manufacturer.\n\nI can help you with:\n- **Products** — Chain link, palisade, welded mesh, gates & more\n- **Website Links** — I can provide exact page URLs\n- **Contact Info** — Phone, email & location\n\nWhat can I help you with?",
+      "metadata": {
+        "intent": "greeting"
+      },
+      "createdAt": "2026-04-28T09:01:42.469Z"
+    },
+    {
+      "role": "user",
+      "content": "fuck you",
+      "createdAt": "2026-04-28T09:02:00.398Z"
+    },
+    {
+      "role": "assistant",
+      "content": "I'm here to help with Hitech Fence & Steel products and services. Please keep our conversation respectful so I can assist you better. How can I help you with our fencing solutions today?",
+      "metadata": {
+        "intent": "offensive"
+      },
+      "createdAt": "2026-04-28T09:02:00.398Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [],
+  "createdAt": "2026-04-28T09:01:42.469Z",
+  "lastActiveAt": "2026-04-28T09:02:00.398Z"
+}

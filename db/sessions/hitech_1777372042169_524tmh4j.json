@@ -1,0 +1,22 @@
+{
+  "sessionId": "hitech_1777372042169_524tmh4j",
+  "messages": [
+    {
+      "role": "user",
+      "content": "I am interested in aramco fence",
+      "createdAt": "2026-04-28T11:06:02.322Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Saudi Aramco compliant fencing meets the strict security standards required for oil and gas industry projects in Saudi Arabia. Our Aramco-approved products include:\n\n- [Welded Mesh Fence 3D50](https://www.hitechfence.com/welded-mesh-fence-3d50) — Saudi Aramco Approved with 50mm x 200mm mesh\n- [Welded Mesh Fence 3D38](https://www.hitechfence.com/welded-mesh-fence-3d38) — Aramco Compliant with V-profile design\n- [Anti-Drone Fence](https://www.hitechfence.com/anti-drone-fence-saudi-arabia) — HCIS SEC-21 / Aramco certified for anti-UAV protection\n\nFor detailed specifications, contact our team: 📞 +966 55 501 5798.",
+      "metadata": {
+        "intent": "compliance_inquiry"
+      },
+      "createdAt": "2026-04-28T11:06:02.322Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [],
+  "createdAt": "2026-04-28T11:06:02.322Z",
+  "lastActiveAt": "2026-04-28T11:06:02.322Z"
+}

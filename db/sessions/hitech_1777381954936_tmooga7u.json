@@ -1,0 +1,25 @@
+{
+  "sessionId": "hitech_1777381954936_tmooga7u",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Tell me about chain link fence",
+      "createdAt": "2026-04-28T13:12:40.740Z"
+    },
+    {
+      "role": "assistant",
+      "content": "**Chain Link Fence** is our most versatile fencing solution, available in galvanized and PVC-coated options with wire gauge 2.5mm-4.0mm, mesh size 25mm-75mm, and heights 1.0m-3.0m. Ideal for residential, commercial, and industrial applications including yards, sports fields, and construction sites. [Chain Link Fence](https://www.hitechfence.com/chain-link-fence-products).",
+      "metadata": {
+        "intent": "product_inquiry",
+        "product": "Chain Link Fence"
+      },
+      "createdAt": "2026-04-28T13:12:40.740Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [
+    "Chain Link Fence"
+  ],
+  "createdAt": "2026-04-28T13:12:40.740Z",
+  "lastActiveAt": "2026-04-28T13:12:40.740Z"
+}

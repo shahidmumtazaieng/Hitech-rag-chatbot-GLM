@@ -1,0 +1,22 @@
+{
+  "sessionId": "hitech_1777371379145_gt1l7ujw",
+  "messages": [
+    {
+      "role": "user",
+      "content": "What products do you offer?",
+      "createdAt": "2026-04-28T10:22:41.077Z"
+    },
+    {
+      "role": "assistant",
+      "content": "**Our Products & Services:**\n\n- **Chain Link Fences:** [Chain Link Fence](https://www.hitechfence.com/chain-link-fence-products), [Galvanized Chain Link Fence](https://www.hitechfence.com/galvanized-chain-link-fence)\n- **Welded Mesh Fences:** [Welded Mesh Fence 3D50](https://www.hitechfence.com/welded-mesh-fence-3d50), [Welded Mesh Fence 3D38](https://www.hitechfence.com/welded-mesh-fence-3d38), [Welded Mesh Fence 3D Extra](https://www.hitechfence.com/welded-mesh-fence-3d-extra), [Welded Mesh Fence 2D656](https://www.hitechfence.com/welded-mesh-fence-2d656), [Welded Mesh Fence 2D868](https://www.hitechfence.com/welded-mesh-fence-2d868), [Welded Mesh Fence 2D868 Plus](https://www.hitechfence.com/welded-mesh-fence-2d868-plus), [Welded Mesh Secure 476](https://www.hitechfence.com/welded-mesh-secure-476), [Welded Mesh Secure 476 Double](https://www.hitechfence.com/welded-mesh-fence-secure-476-doubl), [Security Mesh Fence](https://www.hitechfence.com/security-mesh-fence), [Welded Mesh Fence Solutions](https://www.hitechfence.com/high-quality-welded-mesh-fence-solutions)\n- **High-Security Fences:** [Anti Climb Fence](https://www.hitechfence.com/anti-climb-fence), [Anti-Drone Fence](https://www.hitechfence.com/anti-drone-fence-saudi-arabia), [Palisade Fencing](https://www.hitechfence.com/palisade-fencing), [Spike Fence](https://www.hitechfence.com/spike-fence)\n- **Decorative Fences:** [Ornamental Fence](https://www.hitechfence.com/ornamental-fence), [Bow Top Fencing](https://www.hitechfence.com/bow-top-fencing), [Decorative Fence](https://www.hitechfence.com/decorative-fence)\n- **Temporary Fencing:** [Temporary Fence](https://www.hitechfence.com/temp-fence), [Heras Fencing](https://www.hitechfence.com/heras-fencing)\n- **Gates:** [Sliding Gates](https://www.hitechfence.com/sliding-gates), [Swing Gates](https://www.hitechfence.com/swing-gate), [Temporary Gates](https://www.hitechfence.com/temporary-gate), [Gate Automation](https://www.hitechfence.com/gate-automation)\n- **Barriers:** [Crowd Barriers](https://www.hitechfence.com/crowd-barriers), [Jersey Barriers](https://www.hitechfence.com/jersey-barriers), [Guard Rails](https://www.hitechfence.com/guard-rails)\n- **Access Control:** [Parking Locks](https://www.hitechfence.com/parking-lock)\n- **Infrastructure:** [Cable Tray System](https://www.hitechfence.com/cable-tray-system), [BIS Metal Pipe Accessories](https://www.hitechfence.com/metal-pipe-accessories-in-saudi-arabia)\n- **Services:** [Powder Coating Services](https://www.hitechfence.com/powder-coating-services-in-saudi-arabia), [Laser Cutting Fabrication](https://www.hitechfence.com/laser-cutting-fabrication)\n\n🔗 Ask about any product for details!",
+      "metadata": {
+        "intent": "product_list"
+      },
+      "createdAt": "2026-04-28T10:22:41.077Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [],
+  "createdAt": "2026-04-28T10:22:41.077Z",
+  "lastActiveAt": "2026-04-28T10:22:41.077Z"
+}

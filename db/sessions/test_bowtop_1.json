@@ -1,0 +1,25 @@
+{
+  "sessionId": "test_bowtop_1",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Tell me about bow top fence",
+      "createdAt": "2026-04-28T10:32:34.153Z"
+    },
+    {
+      "role": "assistant",
+      "content": "**Bow Top Fencing** combines decorative bow-top verticals with rounded tops for safety and aesthetic appeal. Made of steel tubing with galvanized + PVC coating, available in heights from 1.0m to 2.0m, ideal for parks, schools, and playgrounds.\n\n[Bow Top Fencing](https://www.hitechfence.com/bow-top-fencing).",
+      "metadata": {
+        "intent": "product_inquiry",
+        "product": "Bow Top Fencing"
+      },
+      "createdAt": "2026-04-28T10:32:34.153Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [
+    "Bow Top Fencing"
+  ],
+  "createdAt": "2026-04-28T10:32:34.153Z",
+  "lastActiveAt": "2026-04-28T10:32:34.153Z"
+}

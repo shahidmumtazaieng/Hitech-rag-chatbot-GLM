@@ -1,0 +1,22 @@
+{
+  "sessionId": "test_hcis_7",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Do you offer HCIS fence?",
+      "createdAt": "2026-04-28T10:32:07.057Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Yes, we offer **HCIS (High Commission for Industrial Security)** compliant fencing products that meet the stringent security standards for critical infrastructure in Saudi Arabia. HCIS compliance ensures our fencing provides high-level protection for sensitive industrial facilities.\n\nOur HCIS compliant products include:\n- [Anti-Drone Fence](https://www.hitechfence.com/anti-drone-fence-saudi-arabia) - HCIS SEC-21 certified with anti-UAV protection\n- [Welded Mesh Fence 3D50](https://www.hitechfence.com/welded-mesh-fence-3d50) - Versatile anti-climb solution\n- [Security Mesh Fence](https://www.hitechfence.com/security-mesh-fence) - Tight mesh for critical infrastructure\n- [Welded Mesh Secure 476](https://www.hitechfence.com/welded-mesh-secure-476) - Maximum anti-climb protection\n- [Welded Mesh Secure 476 Double](https://www.hitechfence.com/welded-mesh-fence-secure-476-doubl) - Double-layer security\n\nFor detailed specifications, contact our team: 📞 +966 55 501 5798.",
+      "metadata": {
+        "intent": "compliance_inquiry"
+      },
+      "createdAt": "2026-04-28T10:32:07.057Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [],
+  "createdAt": "2026-04-28T10:32:07.057Z",
+  "lastActiveAt": "2026-04-28T10:32:07.057Z"
+}

@@ -1,0 +1,22 @@
+{
+  "sessionId": "test1",
+  "messages": [
+    {
+      "role": "user",
+      "content": "hello",
+      "createdAt": "2026-04-28T10:31:34.688Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Hello! 👋 Welcome to **Hitech Fence & Steel** — Saudi Arabia's leading fence manufacturer.\n\nI can help you with:\n- **Products** — Chain link, palisade, welded mesh, gates & more\n- **Website Links** — I can provide exact page URLs\n- **Contact Info** — Phone, email & location\n\nWhat can I help you with?",
+      "metadata": {
+        "intent": "greeting"
+      },
+      "createdAt": "2026-04-28T10:31:34.688Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [],
+  "createdAt": "2026-04-28T10:31:34.688Z",
+  "lastActiveAt": "2026-04-28T10:31:34.688Z"
+}

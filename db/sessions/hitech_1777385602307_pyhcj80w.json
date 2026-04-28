@@ -1,0 +1,38 @@
+{
+  "sessionId": "hitech_1777385602307_pyhcj80w",
+  "messages": [
+    {
+      "role": "user",
+      "content": "asslamulikum",
+      "createdAt": "2026-04-28T14:13:29.319Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Wa Alaikum Assalam! We're honored to greet you at Hitech Fence & Steel, your trusted Saudi-based manufacturer of high-quality fencing and steel solutions. We'd be delighted to assist you with any fencing needs - from security fences like our [Anti-Drone Fence](https://www.hitechfence.com/anti-drone-fence-saudi-arabia) to decorative options. How may we help you today? 📞 +966 55 501 5798.",
+      "metadata": {
+        "intent": "general_inquiry"
+      },
+      "createdAt": "2026-04-28T14:13:29.319Z"
+    },
+    {
+      "role": "user",
+      "content": "more details about it",
+      "createdAt": "2026-04-28T14:14:02.535Z"
+    },
+    {
+      "role": "assistant",
+      "content": "**Anti-Drone Fence**\n\n🔗 [View Product Page](https://www.hitechfence.com/anti-drone-fence-saudi-arabia)\n\n📞 +966 55 501 5798 for more details",
+      "metadata": {
+        "intent": "url_request",
+        "product": "Anti-Drone Fence"
+      },
+      "createdAt": "2026-04-28T14:14:02.535Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [
+    "Anti-Drone Fence"
+  ],
+  "createdAt": "2026-04-28T14:13:29.319Z",
+  "lastActiveAt": "2026-04-28T14:14:02.535Z"
+}

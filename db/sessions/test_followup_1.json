@@ -1,0 +1,39 @@
+{
+  "sessionId": "test_followup_1",
+  "messages": [
+    {
+      "role": "user",
+      "content": "anti drone fence",
+      "createdAt": "2026-04-28T14:01:43.540Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Our **Anti-Drone Fence** provides specialized physical aerial defense with **3m height** and **HCIS SEC-21 compliance** to protect critical infrastructure from unauthorized drone access. The fence features a tight **100x70mm mesh opening** with **2.70mm wire diameter** made from high-tensile galvanized steel, making it ideal for military bases, government facilities, and restricted zones. [Anti-Drone Fence](https://www.hitechfence.com/anti-drone-fence-saudi-arabia).",
+      "metadata": {
+        "intent": "product_inquiry",
+        "product": "Anti-Drone Fence"
+      },
+      "createdAt": "2026-04-28T14:01:43.540Z"
+    },
+    {
+      "role": "user",
+      "content": "need more details about this",
+      "createdAt": "2026-04-28T14:01:49.504Z"
+    },
+    {
+      "role": "assistant",
+      "content": "**Anti-Drone Fence**\n\n🔗 [View Product Page](https://www.hitechfence.com/anti-drone-fence-saudi-arabia)\n\n📞 +966 55 501 5798 for more details",
+      "metadata": {
+        "intent": "url_request",
+        "product": "Anti-Drone Fence"
+      },
+      "createdAt": "2026-04-28T14:01:49.504Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [
+    "Anti-Drone Fence"
+  ],
+  "createdAt": "2026-04-28T14:01:43.540Z",
+  "lastActiveAt": "2026-04-28T14:01:49.504Z"
+}

@@ -1,0 +1,39 @@
+{
+  "sessionId": "hitech_1777371055100_tkmu5o9c",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Do you offer HCIS fence?",
+      "createdAt": "2026-04-28T10:11:06.117Z"
+    },
+    {
+      "role": "assistant",
+      "content": "**Compliant Products:**\n\n- [Anti-Drone Fence](https://www.hitechfence.com/anti-drone-fence-saudi-arabia) — HCIS SEC-21\n- [Welded Mesh Fence 3D50](https://www.hitechfence.com/welded-mesh-fence-3d50) — HCIS Compliant\n- [Security Mesh Fence](https://www.hitechfence.com/security-mesh-fence) — HCIS\n- [Welded Mesh Secure 476](https://www.hitechfence.com/welded-mesh-secure-476) — HCIS\n- [Welded Mesh Secure 476 Double](https://www.hitechfence.com/welded-mesh-fence-secure-476-doubl) — HCIS\n\n📞 +966 55 501 5798 for specifications",
+      "metadata": {
+        "intent": "product_list",
+        "product": "Welded Mesh Fence 3D50"
+      },
+      "createdAt": "2026-04-28T10:11:06.117Z"
+    },
+    {
+      "role": "user",
+      "content": "I'm interested in aramco fence",
+      "createdAt": "2026-04-28T10:11:40.829Z"
+    },
+    {
+      "role": "assistant",
+      "content": "**Compliant Products:**\n\n- [Welded Mesh Fence 3D50](https://www.hitechfence.com/welded-mesh-fence-3d50) — Saudi Aramco Approved\n- [Welded Mesh Fence 3D38](https://www.hitechfence.com/welded-mesh-fence-3d38) — Aramco Compliant\n- [Anti-Drone Fence](https://www.hitechfence.com/anti-drone-fence-saudi-arabia) — HCIS SEC-21 / Aramco\n- [Anti Climb Fence](https://www.hitechfence.com/anti-climb-fence) — BS EN 1722-9\n- [Palisade Fencing](https://www.hitechfence.com/palisade-fencing) — BS EN 1722-12\n- [Security Mesh Fence](https://www.hitechfence.com/security-mesh-fence) — HCIS\n\n📞 +966 55 501 5798 for specifications",
+      "metadata": {
+        "intent": "product_list",
+        "product": "Welded Mesh Fence 3D50"
+      },
+      "createdAt": "2026-04-28T10:11:40.829Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [
+    "Welded Mesh Fence 3D50"
+  ],
+  "createdAt": "2026-04-28T10:11:06.117Z",
+  "lastActiveAt": "2026-04-28T10:11:40.829Z"
+}

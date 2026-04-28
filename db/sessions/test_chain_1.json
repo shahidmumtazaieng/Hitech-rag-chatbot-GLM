@@ -1,0 +1,25 @@
+{
+  "sessionId": "test_chain_1",
+  "messages": [
+    {
+      "role": "user",
+      "content": "What is chain link fence?",
+      "createdAt": "2026-04-28T10:32:43.930Z"
+    },
+    {
+      "role": "assistant",
+      "content": "**Chain link fence** is a versatile security fencing solution made of galvanized steel wire in a diamond pattern, available in heights from 1.0m to 3.0m with wire gauge 2.5mm-4.0mm. It's ideal for residential, commercial, and industrial applications, offering durability and cost-effective perimeter protection. [Chain Link Fence](https://www.hitechfence.com/chain-link-fence-products).",
+      "metadata": {
+        "intent": "product_inquiry",
+        "product": "Chain Link Fence"
+      },
+      "createdAt": "2026-04-28T10:32:43.930Z"
+    }
+  ],
+  "facts": [],
+  "productInterests": [
+    "Chain Link Fence"
+  ],
+  "createdAt": "2026-04-28T10:32:43.930Z",
+  "lastActiveAt": "2026-04-28T10:32:43.930Z"
+}
