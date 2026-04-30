@@ -37,8 +37,111 @@ const COLORS = {
 };
 
 // ============================================
+// FULL PRODUCT MENU — aligned with knowledge-base.ts
+// ============================================
+
+const PRODUCT_MENU = [
+  {
+    name: "Chain Link Fencing",
+    products: [
+      "Chain Link Fence",
+      "Galvanized Chain Link Fence",
+      "Chain Link Fence Fabric",
+      "Chain Link Fence Posts",
+      "Chain Link Fence Accessories",
+      "HDPE Fabric Screen",
+      "Powder Coated Chain Link Fence",
+      "PVC-Coated Chain Link Fence",
+    ],
+  },
+  {
+    name: "Welded Mesh Fences",
+    products: [
+      "Welded Mesh Fence 3D50",
+      "Welded Mesh Fence 3D38",
+      "Welded Mesh Fence 3D Extra",
+      "Welded Mesh Fence 2D656",
+      "Welded Mesh Fence 2D868",
+      "Welded Mesh Fence 2D868 Plus",
+      "Welded Mesh Secure 476",
+      "Welded Mesh Secure 476 Double",
+      "Security Mesh Fence",
+      "Welded Mesh Fence Solutions",
+      "Decorative Welded Mesh Fence",
+    ],
+  },
+  {
+    name: "High-Security Fences",
+    products: [
+      "Anti Climb Fence",
+      "Anti-Drone Fence",
+      "Palisade Fencing",
+      "Spike Fence",
+    ],
+  },
+  {
+    name: "Decorative Fences",
+    products: [
+      "Ornamental Fence",
+      "Bow Top Fencing",
+      "Decorative Fence",
+      "Decorative Welded Mesh Fence",
+    ],
+  },
+  {
+    name: "Temporary Fencing",
+    products: ["Temporary Fence", "Heras Fencing"],
+  },
+  {
+    name: "Gates & Automation",
+    products: [
+      "Sliding Gates",
+      "Swing Gates",
+      "Temporary Gates",
+      "Electric Gates",
+    ],
+  },
+  {
+    name: "Barriers",
+    products: ["Crowd Barriers", "Jersey Barriers", "Guard Rails"],
+  },
+  {
+    name: "Access Control",
+    products: [
+      "Parking Locks",
+      "Hitech Barrier Solutions",
+      "Safety Bollards",
+    ],
+  },
+  {
+    name: "Cable Tray Systems",
+    products: [
+      "Cable Tray System",
+      "Perforated Cable Tray",
+      "Trunking Cable Tray",
+      "Ladder Cable Tray",
+      "Wire Mesh Cable Tray",
+    ],
+  },
+  {
+    name: "Infrastructure",
+    products: ["BIS Metal Pipe Accessories"],
+  },
+  {
+    name: "Services",
+    products: ["Powder Coating Services", "Laser Cutting Fabrication"],
+  },
+];
+
+// ============================================
 // Types
 // ============================================
+
+interface MessageAction {
+  type: "category" | "product";
+  label: string;
+  payload: string;
+}
 
 interface Message {
   id: string;
@@ -47,6 +150,7 @@ interface Message {
   url?: string;
   sources?: string[];
   product?: string;
+  actions?: MessageAction[];
   timestamp: Date;
 }
 
@@ -100,7 +204,6 @@ function fmtTime(d?: Date): string {
 
 // ============================================
 // Markdown Message Renderer
-// Styled for Hitech Steel brand
 // ============================================
 
 interface MessageRendererProps {
@@ -273,13 +376,232 @@ export default function ChatWidget({
   const [sessionId, setSessionId] = useState<string>("");
   const [escalated, setEscalated] = useState(false);
 
+  // Lead capture state
+  const [leadStep, setLeadStep] = useState<"name" | "email" | "phone" | "complete" | null>(null);
+  const [leadData, setLeadData] = useState<{ name: string; email: string; phone: string }>({ name: "", email: "", phone: "" });
+  const [leadSaving, setLeadSaving] = useState(false);
+  const [leadSaved, setLeadSaved] = useState(false);
+
   const scrollRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  // Ref to avoid stale closure bug when sessionId updates after handleLeadInput is memoized
+  const sessionIdRef = useRef<string>(sessionId);
+
+  // Keep ref in sync with state
+  useEffect(() => {
+    sessionIdRef.current = sessionId;
+  }, [sessionId]);
+
+  // ============ Lead Capture Helpers ============
+
+  const startLeadCapture = useCallback(() => {
+    setLeadStep("name");
+    const botMsg: Message = {
+      id: uid(),
+      role: "assistant",
+      content: "Welcome to Hitech Steel! 👋 To serve you better, may I know your name?",
+      timestamp: new Date(),
+    };
+    setMessages([botMsg]);
+  }, []);
+
+  const handleLeadInput = useCallback(async (input: string) => {
+    if (leadStep === "name") {
+      if (input.length < 2) {
+        const botMsg: Message = {
+          id: uid(),
+          role: "assistant",
+          content: "Your name should be at least 2 characters. Please enter your name.",
+          timestamp: new Date(),
+        };
+        setMessages((prev) => [...prev, botMsg]);
+        return;
+      }
+      const newName = input;
+      setLeadData((prev) => {
+        const updated = { ...prev, name: newName };
+        try { localStorage.setItem("hitech_lead_data", JSON.stringify(updated)); } catch {}
+        return updated;
+      });
+      setLeadStep("email");
+      try { localStorage.setItem("hitech_lead_step", "email"); } catch {}
+      const botMsg: Message = {
+        id: uid(),
+        role: "assistant",
+        content: `Nice to meet you, ${newName}! Could you please share your email address?`,
+        timestamp: new Date(),
+      };
+      setMessages((prev) => [...prev, botMsg]);
+      return;
+    }
+
+    if (leadStep === "email") {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(input)) {
+        const botMsg: Message = {
+          id: uid(),
+          role: "assistant",
+          content: "That doesn't look like a valid email. Please enter a valid email address.",
+          timestamp: new Date(),
+        };
+        setMessages((prev) => [...prev, botMsg]);
+        return;
+      }
+      const newEmail = input;
+      setLeadData((prev) => {
+        const updated = { ...prev, email: newEmail };
+        try { localStorage.setItem("hitech_lead_data", JSON.stringify(updated)); } catch {}
+        return updated;
+      });
+      setLeadStep("phone");
+      try { localStorage.setItem("hitech_lead_step", "phone"); } catch {}
+      const botMsg: Message = {
+        id: uid(),
+        role: "assistant",
+        content: "Thank you! And your phone number? (Saudi format: +966 XX XXX XXXX or 05X XXX XXXX)",
+        timestamp: new Date(),
+      };
+      setMessages((prev) => [...prev, botMsg]);
+      return;
+    }
+
+    if (leadStep === "phone") {
+      const phoneClean = input.replace(/[\s\-()]/g, "");
+      const saudiPhoneRegex = /^(\+966\d{9}|966\d{9}|05\d{8}|5\d{8})$/;
+      if (!saudiPhoneRegex.test(phoneClean)) {
+        const botMsg: Message = {
+          id: uid(),
+          role: "assistant",
+          content: "Please enter a valid Saudi phone number (e.g., +966551234567 or 0551234567)",
+          timestamp: new Date(),
+        };
+        setMessages((prev) => [...prev, botMsg]);
+        return;
+      }
+
+      const finalLeadData = { name: leadData.name, email: leadData.email, phone: phoneClean };
+      setLeadData(finalLeadData);
+      try { localStorage.setItem("hitech_lead_data", JSON.stringify(finalLeadData)); } catch {}
+
+      setLeadSaving(true);
+      // Use ref to avoid stale closure — sessionId state may be empty when handleLeadInput runs
+      const currentSessionId = sessionIdRef.current || sessionId || getOrCreateSessionId();
+
+      try {
+        const response = await fetch("/api/leads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: finalLeadData.name,
+            email: finalLeadData.email,
+            phone: finalLeadData.phone,
+            sessionId: currentSessionId,
+          }),
+        });
+
+        const responseData = await response.json();
+
+        if (response.ok && responseData.success) {
+          console.log('[Lead Capture] Lead saved successfully:', responseData.lead?.id);
+          // Sync sessionId if server returned a different one
+          if (responseData.lead?.session_id && responseData.lead.session_id !== sessionId) {
+            setSessionId(responseData.lead.session_id);
+            localStorage.setItem("hitech_chat_session_id", responseData.lead.session_id);
+            localStorage.setItem("hitech_chat_session_ts", Date.now().toString());
+          }
+        } else {
+          console.error('[Lead Capture] API error:', responseData.error);
+          // If session_id conflict, retry with fresh session
+          if (response.status === 400 || response.status === 500) {
+            const freshSid = createNewSessionId();
+            setSessionId(freshSid);
+            localStorage.setItem("hitech_chat_session_id", freshSid);
+            localStorage.setItem("hitech_chat_session_ts", Date.now().toString());
+            try {
+              const retryRes = await fetch("/api/leads", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  name: finalLeadData.name,
+                  email: finalLeadData.email,
+                  phone: finalLeadData.phone,
+                  sessionId: freshSid,
+                }),
+              });
+              const retryData = await retryRes.json();
+              if (retryRes.ok && retryData.success) {
+                console.log('[Lead Capture] Retry succeeded:', retryData.lead?.id);
+              } else {
+                console.error('[Lead Capture] Retry also failed:', retryData.error);
+              }
+            } catch (retryErr) {
+              console.error('[Lead Capture] Retry fetch error:', retryErr);
+            }
+          }
+        }
+
+        // Regardless of API success, complete the lead flow
+        setLeadStep("complete");
+        setLeadSaved(true);
+        try {
+          localStorage.setItem("hitech_lead_step", "complete");
+          localStorage.setItem("hitech_lead_saved", "true");
+        } catch {}
+
+        const botMsg: Message = {
+          id: uid(),
+          role: "assistant",
+          content: `Thank you, ${finalLeadData.name}! You're all set. 🎉 How can I help you with our fencing solutions today?`,
+          timestamp: new Date(),
+        };
+        setMessages((prev) => [...prev, botMsg]);
+      } catch (fetchErr) {
+        console.error('[Lead Capture] Fetch error:', fetchErr);
+        setLeadStep("complete");
+        setLeadSaved(true);
+        try {
+          localStorage.setItem("hitech_lead_step", "complete");
+          localStorage.setItem("hitech_lead_saved", "true");
+        } catch {}
+
+        const botMsg: Message = {
+          id: uid(),
+          role: "assistant",
+          content: `Thank you, ${finalLeadData.name}! You're all set. 🎉 How can I help you with our fencing solutions today?`,
+          timestamp: new Date(),
+        };
+        setMessages((prev) => [...prev, botMsg]);
+      } finally {
+        setLeadSaving(false);
+      }
+      return;
+    }
+  }, [leadStep, leadData, sessionId]);
 
   // Initialize session
   useEffect(() => {
     const sid = getOrCreateSessionId();
     setSessionId(sid);
+
+    // Check if lead was already saved
+    const savedLead = localStorage.getItem("hitech_lead_saved");
+    if (savedLead === "true") {
+      setLeadStep("complete");
+      setLeadSaved(true);
+      const savedData = localStorage.getItem("hitech_lead_data");
+      if (savedData) {
+        try { setLeadData(JSON.parse(savedData)); } catch {}
+      }
+    } else {
+      const savedStep = localStorage.getItem("hitech_lead_step");
+      if (savedStep && ["name", "email", "phone"].includes(savedStep)) {
+        setLeadStep(savedStep as "name" | "email" | "phone");
+        const savedData = localStorage.getItem("hitech_lead_data");
+        if (savedData) {
+          try { setLeadData(JSON.parse(savedData)); } catch {}
+        }
+      }
+    }
 
     // Restore saved session
     try {
@@ -306,6 +628,16 @@ export default function ChatWidget({
     } catch {}
   }, []);
 
+  // Auto-start lead capture when widget opens for first time
+  useEffect(() => {
+    if (isOpen && messages.length === 0 && leadStep === null && !leadSaved) {
+      const timer = setTimeout(() => {
+        startLeadCapture();
+      }, 600);
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen, messages.length, leadStep, leadSaved, startLeadCapture]);
+
   // Auto-scroll
   useEffect(() => {
     if (scrollRef.current) {
@@ -320,7 +652,7 @@ export default function ChatWidget({
     }
   }, [isOpen]);
 
-  // Auto-focus input after bot response is received (so user can type next message without clicking)
+  // Auto-focus input after bot response
   useEffect(() => {
     if (
       !isLoading &&
@@ -328,11 +660,12 @@ export default function ChatWidget({
       messages[messages.length - 1].role === "assistant" &&
       isOpen &&
       !escalated &&
+      !(leadStep && leadStep !== "complete") &&
       textareaRef.current
     ) {
       setTimeout(() => textareaRef.current?.focus(), 100);
     }
-  }, [messages, isLoading, isOpen, escalated]);
+  }, [messages, isLoading, isOpen, escalated, leadStep]);
 
   // Auto-resize textarea
   useEffect(() => {
@@ -372,29 +705,98 @@ export default function ChatWidget({
 
   // ============ Clear Chat (single click, no confirmation) ============
   const handleClearChat = useCallback(() => {
-    // Create new session
     const newSid = createNewSessionId();
     setSessionId(newSid);
     localStorage.setItem("hitech_chat_session_id", newSid);
     localStorage.setItem("hitech_chat_session_ts", Date.now().toString());
 
-    // Clear messages and state
     setMessages([]);
     setEscalated(false);
     setInputValue("");
 
-    // Clear saved session
     try {
       localStorage.removeItem("hitech_widget_session_v3");
     } catch {}
 
-    // Focus input after clearing
     setTimeout(() => textareaRef.current?.focus(), 100);
   }, []);
 
-  // Send message
-  const sendMessage = useCallback(async () => {
-    const trimmed = inputValue.trim();
+  // ============ Chat-Flow Product Navigation ============
+
+  const handleShowCategories = useCallback(() => {
+    if (isLoading || escalated) return;
+
+    const userMsg: Message = {
+      id: uid(),
+      role: "user",
+      content: "Our Products",
+      timestamp: new Date(),
+    };
+
+    const categoryActions: MessageAction[] = PRODUCT_MENU.map((cat) => ({
+      type: "category" as const,
+      label: cat.name,
+      payload: cat.name,
+    }));
+
+    const botMsg: Message = {
+      id: uid(),
+      role: "assistant",
+      content: "**Our Products** — Select a category to explore:",
+      actions: categoryActions,
+      timestamp: new Date(),
+    };
+
+    setMessages((prev) => [...prev, userMsg, botMsg]);
+  }, [isLoading, escalated]);
+
+  const handleCategoryClick = useCallback((categoryName: string) => {
+    if (isLoading || escalated) return;
+
+    const category = PRODUCT_MENU.find((c) => c.name === categoryName);
+    if (!category) return;
+
+    const userMsg: Message = {
+      id: uid(),
+      role: "user",
+      content: categoryName,
+      timestamp: new Date(),
+    };
+
+    const productActions: MessageAction[] = category.products.map((p) => ({
+      type: "product" as const,
+      label: p,
+      payload: p,
+    }));
+
+    productActions.unshift({ type: "category", label: "← All Categories", payload: "__back__" });
+
+    const botMsg: Message = {
+      id: uid(),
+      role: "assistant",
+      content: `**${categoryName}** — Choose a product:`,
+      actions: productActions,
+      timestamp: new Date(),
+    };
+
+    setMessages((prev) => [...prev, userMsg, botMsg]);
+  }, [isLoading, escalated]);
+
+  const handleActionClick = useCallback((action: MessageAction) => {
+    if (action.type === "category") {
+      if (action.payload === "__back__") {
+        handleShowCategories();
+      } else {
+        handleCategoryClick(action.payload);
+      }
+    } else if (action.type === "product") {
+      sendProductQuery(`Tell me about ${action.payload}`);
+    }
+  }, [handleShowCategories, handleCategoryClick]);
+
+  // ============ Send Product Query (used by chat-flow) ============
+  const sendProductQuery = useCallback((msg: string) => {
+    const trimmed = msg.trim();
     if (!trimmed || isLoading || escalated) return;
 
     const userMsg: Message = {
@@ -407,8 +809,91 @@ export default function ChatWidget({
     setInputValue("");
     setIsLoading(true);
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 40000);
+
+    fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: trimmed, sessionId }),
+      signal: controller.signal,
+    })
+      .then((res) => {
+        clearTimeout(timeoutId);
+        return res.json().then((data) => ({ ok: res.ok, data }));
+      })
+      .then(({ ok, data }) => {
+        if (ok && (data.success || data.response)) {
+          const botMsg: Message = {
+            id: uid(),
+            role: "assistant",
+            content: data.response || data.answer || "I couldn't process that.",
+            url: data.url || undefined,
+            sources: data.sources || [],
+            product: data.product || undefined,
+            timestamp: new Date(),
+          };
+          setMessages((prev) => [...prev, botMsg]);
+        } else {
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: uid(),
+              role: "assistant",
+              content: "I'm having trouble. Please try again.",
+              timestamp: new Date(),
+            },
+          ]);
+        }
+      })
+      .catch((err: unknown) => {
+        clearTimeout(timeoutId);
+        const isTimeout = err instanceof DOMException && err.name === "AbortError";
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: uid(),
+            role: "assistant",
+            content: isTimeout
+              ? "I'm taking a moment — please try again. 📞 +966 55 501 5798"
+              : "Connection error. Please try again or call +966 55 501 5798.",
+            timestamp: new Date(),
+          },
+        ]);
+      })
+      .finally(() => setIsLoading(false));
+  }, [isLoading, escalated, sessionId]);
+
+  // Send message
+  const sendMessage = useCallback(async () => {
+    const trimmed = inputValue.trim();
+    if (!trimmed || isLoading || escalated || leadSaving) return;
+
+    // Lead capture flow - intercept messages
+    if (leadStep && leadStep !== "complete") {
+      const userMsg: Message = {
+        id: uid(),
+        role: "user",
+        content: trimmed,
+        timestamp: new Date(),
+      };
+      setMessages((prev) => [...prev, userMsg]);
+      setInputValue("");
+      handleLeadInput(trimmed);
+      return;
+    }
+
+    const userMsg: Message = {
+      id: uid(),
+      role: "user",
+      content: trimmed,
+      timestamp: new Date(),
+    };
+    setMessages((prev) => [...prev, userMsg]);
+    setInputValue("");
+    setIsLoading(true);
+
     try {
-      // Add AbortController for timeout (40s — gives backend 30s + network margin)
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 40000);
 
@@ -427,7 +912,6 @@ export default function ChatWidget({
       const data = await response.json();
 
       if (response.status === 429) {
-        // Rate limited
         setMessages((prev) => [
           ...prev,
           {
@@ -473,8 +957,7 @@ export default function ChatWidget({
         ]);
       }
     } catch (err: unknown) {
-      // Check if it was a timeout/abort
-      const isTimeout = err instanceof DOMException && err.name === 'AbortError';
+      const isTimeout = err instanceof DOMException && err.name === "AbortError";
       const errorContent = isTimeout
         ? "I'm taking a moment to think — please try again. 📞 +966 55 501 5798"
         : "Connection error. Please try again or call +966 55 501 5798.";
@@ -490,7 +973,7 @@ export default function ChatWidget({
     } finally {
       setIsLoading(false);
     }
-  }, [inputValue, isLoading, sessionId, escalated]);
+  }, [inputValue, isLoading, sessionId, escalated, leadStep, leadSaving, handleLeadInput]);
 
   // Handle Talk to Human
   const handleTalkToHuman = useCallback(async () => {
@@ -539,97 +1022,35 @@ export default function ChatWidget({
 
   // Quick actions
   const quickActions = [
-    { label: "Our Products", message: "What products do you offer?" },
+    { label: "Our Products", message: "__show_categories__" },
     { label: "Chain Link Fence", message: "Tell me about chain link fence" },
     { label: "Contact Us", message: "How can I contact you?" },
     { label: "Why Choose Us", message: "Why should I choose Hitech?" },
   ];
 
   const handleQuickAction = (msg: string) => {
-    const trimmed = msg.trim();
-    if (!trimmed || isLoading) return;
-
-    const userMsg: Message = {
-      id: uid(),
-      role: "user",
-      content: trimmed,
-      timestamp: new Date(),
-    };
-    setMessages((prev) => [...prev, userMsg]);
-    setInputValue("");
-    setIsLoading(true);
-
-    // Add AbortController for timeout
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 40000);
-
-    fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: trimmed, sessionId }),
-      signal: controller.signal,
-    })
-      .then((res) => {
-        clearTimeout(timeoutId);
-        return res.json().then((data) => ({ ok: res.ok, data }));
-      })
-      .then(({ ok, data }) => {
-        if (data.error && data.retryAfter) {
-          // Rate limited
-          setMessages((prev) => [
-            ...prev,
-            {
-              id: uid(),
-              role: "assistant",
-              content: "⚠️ You're sending messages too quickly. Please wait a moment and try again.",
-              timestamp: new Date(),
-            },
-          ]);
-          return;
-        }
-        if (ok && (data.success || data.response)) {
-          const botMsg: Message = {
-            id: uid(),
-            role: "assistant",
-            content: data.response || data.answer || "I couldn't process that.",
-            url: data.url || undefined,
-            sources: data.sources || [],
-            product: data.product || undefined,
-            timestamp: new Date(),
-          };
-          setMessages((prev) => [...prev, botMsg]);
-        } else {
-          setMessages((prev) => [
-            ...prev,
-            {
-              id: uid(),
-              role: "assistant",
-              content: "I'm having trouble. Please try again.",
-              timestamp: new Date(),
-            },
-          ]);
-        }
-      })
-      .catch((err: unknown) => {
-        clearTimeout(timeoutId);
-        const isTimeout = err instanceof DOMException && err.name === 'AbortError';
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: uid(),
-            role: "assistant",
-            content: isTimeout
-              ? "I'm taking a moment — please try again. 📞 +966 55 501 5798"
-              : "Connection error. Please try again or call +966 55 501 5798.",
-            timestamp: new Date(),
-          },
-        ]);
-      })
-      .finally(() => setIsLoading(false));
+    if (msg === "__show_categories__") {
+      handleShowCategories();
+      return;
+    }
+    sendProductQuery(msg);
   };
 
-  // ============ FAB Toggle Button (always visible) ============
-  // Shows MessageCircle when closed, X when open
+  // Determine states
+  const isLeadCaptureActive = leadStep !== null && leadStep !== "complete";
+  const showQuickActions = (leadStep === "complete" || leadSaved) && messages.length === 0;
+
+  // Placeholder text based on lead step
+  const getPlaceholder = () => {
+    if (escalated) return "Conversation handed off to team";
+    if (leadSaving) return "Saving your info...";
+    if (leadStep === "name") return "Enter your name...";
+    if (leadStep === "email") return "Enter your email address...";
+    if (leadStep === "phone") return "Enter your phone number...";
+    return "Type your message…";
+  };
+
+  // ============ FAB Toggle Button (always visible when not embedded) ============
   const floatingButton = !embedded ? (
     <motion.button
       initial={{ scale: 0, opacity: 0 }}
@@ -745,8 +1166,8 @@ export default function ChatWidget({
                   scrollbarColor: "#E2E6EA transparent",
                 }}
               >
-                {/* Welcome card when no messages */}
-                {messages.length === 0 && !isLoading && <WelcomeCard />}
+                {/* Welcome card when no messages and lead capture not started */}
+                {messages.length === 0 && !isLoading && leadStep === null && <WelcomeCard />}
 
                 {messages.map((msg) => (
                   <div
@@ -791,6 +1212,28 @@ export default function ChatWidget({
                           <span className="whitespace-pre-wrap break-words text-[13.5px] leading-[1.58]">
                             {msg.content}
                           </span>
+                        )}
+
+                        {/* Action Chips for chat-flow navigation */}
+                        {msg.actions && msg.actions.length > 0 && (
+                          <div className="mt-2 pt-2 border-t border-[#E2E6EA]/50 flex flex-wrap gap-1.5">
+                            {msg.actions.map((action, actionIdx) => (
+                              <button
+                                key={actionIdx}
+                                onClick={() => handleActionClick(action)}
+                                className={`px-2.5 py-1.5 text-[11px] font-medium rounded-full border transition-colors cursor-pointer ${
+                                  action.payload === "__back__"
+                                    ? "border-[#6B7280] text-[#6B7280] hover:border-[#1A1D23] hover:text-[#1A1D23] hover:bg-[#F0F2F5]"
+                                    : action.type === "category"
+                                    ? "border-[#003087] text-[#003087] hover:bg-[#003087] hover:text-white bg-[rgba(0,48,135,0.04)]"
+                                    : "border-[#E30613] text-[#E30613] hover:bg-[#E30613] hover:text-white bg-[rgba(227,6,19,0.04)]"
+                                }`}
+                              >
+                                {action.payload === "__back__" ? "← " : ""}
+                                {action.label}
+                              </button>
+                            ))}
+                          </div>
                         )}
 
                         {/* Sources */}
@@ -846,8 +1289,8 @@ export default function ChatWidget({
                 )}
               </div>
 
-              {/* Quick actions — show when no messages or just welcome */}
-              {messages.length === 0 && !isLoading && (
+              {/* Quick actions — show when lead capture is complete and no messages */}
+              {showQuickActions && !isLoading && (
                 <div className="px-3.5 pb-2">
                   <div className="flex flex-wrap gap-1.5 justify-center">
                     {quickActions.map((action) => (
@@ -897,19 +1340,15 @@ export default function ChatWidget({
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder={
-                    escalated
-                      ? "Conversation handed off to team"
-                      : "Type your message…"
-                  }
-                  disabled={isLoading || escalated}
+                  placeholder={getPlaceholder()}
+                  disabled={isLoading || escalated || leadSaving}
                   rows={1}
                   className="flex-1 resize-none min-h-[40px] max-h-[100px] px-3 py-2.5 text-[13px] font-['Outfit',sans-serif] border-[1.5px] border-[#E2E6EA] rounded-xl bg-[#F8F9FC] text-[#1A1D23] outline-none transition-all leading-[1.4] scrollbar-none disabled:bg-[#E2E6EA] disabled:cursor-not-allowed focus:border-[#E30613] focus:bg-white focus:shadow-[0_0_0_3px_rgba(227,6,19,0.08)] placeholder:text-[#B0B8C5]"
                   style={{ scrollbarWidth: "none" }}
                 />
                 <button
                   onClick={sendMessage}
-                  disabled={isLoading || !inputValue.trim() || escalated}
+                  disabled={isLoading || !inputValue.trim() || escalated || leadSaving}
                   className="w-[40px] h-[40px] rounded-xl bg-gradient-to-br from-[#E30613] to-[#A8040E] border-none cursor-pointer flex items-center justify-center shrink-0 text-white shadow-[0_3px_10px_rgba(227,6,19,0.35)] transition-all hover:scale-105 hover:shadow-[0_5px_14px_rgba(227,6,19,0.45)] disabled:opacity-45 disabled:cursor-not-allowed disabled:scale-100 disabled:shadow-none"
                 >
                   {isLoading ? (
@@ -927,11 +1366,53 @@ export default function ChatWidget({
   );
 
   if (embedded) {
-    return chatPanel;
+    return (
+      <>
+        <style>{`
+          @keyframes hw-fade-up {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          @keyframes hw-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.15); opacity: 0; }
+          }
+          @keyframes hw-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+          }
+          @keyframes hw-typing {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1); }
+          }
+        `}</style>
+        {chatPanel}
+      </>
+    );
   }
 
   return (
     <>
+      {/* CSS keyframes for animations */}
+      <style>{`
+        @keyframes hw-fade-up {
+          from { opacity: 0; transform: translateY(8px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes hw-pulse {
+          0%, 100% { transform: scale(1); opacity: 0.6; }
+          50% { transform: scale(1.15); opacity: 0; }
+        }
+        @keyframes hw-blink {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.3; }
+        }
+        @keyframes hw-typing {
+          0%, 100% { opacity: 0.3; transform: scale(0.8); }
+          50% { opacity: 1; transform: scale(1); }
+        }
+      `}</style>
+
       {floatingButton}
       {chatPanel}
     </>
