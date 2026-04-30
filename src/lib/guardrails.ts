@@ -51,6 +51,7 @@ export type InputType =
   | 'recommendation'
   | 'estimation_calc'
   | 'help'
+  | 'yes_no'
   | 'general_inquiry';
 
 export interface ClassificationResult {
@@ -100,6 +101,65 @@ const FAREWELL_PATTERNS = [
   /^(thanks?|thank\s+you|thx|ty)\b/i,
   /^(that's?\s+all|i'm?\s+done|no\s+more|nothing\s+else)\b/i,
 ];
+
+// ── Yes / No patterns (short messages only) ──
+// These are handled contextually — if the user says "yes" or "no" without
+// product context, we give a helpful redirect instead of repeating the
+// last product recommendation.
+const YES_NO_PATTERNS = [
+  /^(yes|yeah|yep|yup|sure|ok|okay|absolutely|correct|right|exactly|indeed)\s*\??\s*$/i,
+  /^(no|nope|nah|nay|not\s+really|not\s+at\s+all|don't|dont)\s*\??\s*$/i,
+];
+
+// ── Casual conversation patterns (social messages that aren't product inquiries) ──
+// These match social/small-talk messages that should get a friendly redirect,
+// not the full welcome template and NOT a company_inquiry classification.
+const CASUAL_PATTERNS = [
+  /^(what\s+are\s+you\s+doing|what('s|\s+is)\s+up|how's\s+it\s+going)\b/i,
+  /\b(nice\s+to\s+meet\s+you|pleased\s+to\s+meet\s+you|good\s+to\s+see\s+you)\b/i,
+  /\bwhat\s+do\s+you\s+do\b/i,
+  /\bhow\s+about\s+you\b/i,
+];
+
+// ── Category detection patterns ──
+// Maps fencing category terms to PRODUCT_CATEGORIES entries.
+// Used when the user asks about a main category (e.g., "what kind of welded mesh").
+const CATEGORY_PATTERNS = [
+  { pattern: /\b(welded\s*mesh)\b/i, category: "Welded Mesh Fences" },
+  { pattern: /\b(chain\s*link)\b/i, category: "Chain Link Fences" },
+  { pattern: /\b(high[\s-]*security)\b/i, category: "High-Security Fences" },
+  { pattern: /\b(decorative)\b/i, category: "Decorative Fences" },
+  { pattern: /\b(temporary)\b/i, category: "Temporary Fencing" },
+  { pattern: /\b(gates?)\b/i, category: "Gates" },
+  { pattern: /\b(barriers?)\b/i, category: "Barriers" },
+  { pattern: /\b(palisade)\b/i, category: "High-Security Fences" },
+  { pattern: /\b(anti[\s-]*climb)\b/i, category: "High-Security Fences" },
+  { pattern: /\b(anti[\s-]*drone)\b/i, category: "High-Security Fences" },
+  { pattern: /\b(spike)\b/i, category: "High-Security Fences" },
+  { pattern: /\b(ornamental)\b/i, category: "Decorative Fences" },
+  { pattern: /\b(bow\s*top)\b/i, category: "Decorative Fences" },
+  { pattern: /\b(heras)\b/i, category: "Temporary Fencing" },
+  { pattern: /\b(crowd)\b/i, category: "Barriers" },
+  { pattern: /\b(jersey)\b/i, category: "Barriers" },
+  { pattern: /\b(guard\s*rail)\b/i, category: "Barriers" },
+  { pattern: /\b(parking\s*lock)\b/i, category: "Access Control" },
+  { pattern: /\b(cable\s*tray)\b/i, category: "Infrastructure" },
+  { pattern: /\b(powder\s*coating)\b/i, category: "Services" },
+  { pattern: /\b(laser\s*cutting)\b/i, category: "Services" },
+  { pattern: /\b(galvaniz[ea])\b/i, category: "Chain Link Fences" },
+];
+
+function detectCategory(query: string): { category: typeof PRODUCT_CATEGORIES[number]; matchedTerm: string } | null {
+  const lower = query.toLowerCase();
+  for (const { pattern, category } of CATEGORY_PATTERNS) {
+    const match = pattern.exec(lower);
+    if (match) {
+      const cat = PRODUCT_CATEGORIES.find(c => c.name === category);
+      if (cat) return { category: cat, matchedTerm: match[0] };
+    }
+  }
+  return null;
+}
 
 // ── Help patterns ──
 const HELP_PATTERNS = [
@@ -157,7 +217,8 @@ const CEO_PATTERNS = [
 
 // ── Company inquiry patterns ──
 const COMPANY_PATTERNS = [
-  /\b(hitech|company|about|who\s+are\s+you|what\s+are\s+you)\b/i,
+  /\b(hitech|company|about|who\s+are\s+you)\b/i,
+  /\bwhat\s+are\s+you\s*$/i, // "what are you" only when standalone (not "what are you doing?")
   /\btell\s+me\s+about\s+(hitech|the\s+company)\b/i,
 ];
 
@@ -346,6 +407,40 @@ export function classifyInput(input: string): ClassificationResult {
     }
   }
 
+  // ── Casual conversation (handled — social messages that aren't product inquiries) ──
+  // "what are you doing?", "what's up?", etc.
+  if (words.length <= 10) {
+    for (const p of CASUAL_PATTERNS) {
+      if (p.test(lower)) {
+        return {
+          type: 'greeting',
+          confidence: 0.85,
+          handled: true,
+          response: `I'm here ready to help you with **Hitech Fence & Steel** products! 😊 Ask me about our fencing, gates, barriers, or any product details.`,
+          detectedProduct: null,
+        };
+      }
+    }
+  }
+
+  // ── Yes / No (handled — short messages only) ──
+  if (words.length <= 3) {
+    for (const p of YES_NO_PATTERNS) {
+      if (p.test(lower)) {
+        const isYes = /^(yes|yeah|yep|yup|sure|ok|okay|absolutely|correct|right|exactly|indeed)/i.test(lower);
+        return {
+          type: 'yes_no',
+          confidence: 0.9,
+          handled: true,
+          response: isYes
+            ? `Great! How can I help you with our fencing solutions? Feel free to ask about any product, request a recommendation, or get our contact details.`
+            : `No problem! If you need anything else about our fencing, gates, or barriers, I'm here to help. 📞 ${CONTACT_INFO.phone}`,
+          detectedProduct: null,
+        };
+      }
+    }
+  }
+
   // ── Help (handled) ──
   for (const p of HELP_PATTERNS) {
     if (p.test(lower)) {
@@ -479,6 +574,66 @@ export function classifyInput(input: string): ClassificationResult {
 
   // ── Product detection (BEFORE company/general checks) ──
   const detectedProduct = findProduct(lower);
+
+  // ── Category-level inquiry (e.g., "what kind of welded mesh fence do you offer") ──
+  // When the query mentions a product category, list all products in that category
+  // instead of falling through to recommendation or a single product response.
+  const categoryMatch = detectCategory(lower);
+
+  // Determine if the query is asking about the category AS A WHOLE (not just one product).
+  // CRITICAL: When a specific product IS detected (e.g., "Chain Link Fence"), we should
+  // NOT override to category listing unless the user clearly asks for the whole category
+  // (e.g., "what kind of", plural "fences", "all types").
+  if (categoryMatch) {
+    const hasPluralCategory = /\b(fences|gates|barriers|meshes)\b/i.test(lower);
+
+    const isCategoryLevelQuery = (() => {
+      // These ALWAYS indicate category-level intent (even with a detected product)
+      if (/\bwhat\s+(kind|type|sort)\s+of\b/i.test(lower)) return true;
+      if (/\b(all|every|various|different)\s+(types?\s+)?(of\s+)?\b/i.test(lower)) return true;
+      if (hasPluralCategory && /\b(offer|have|provide|sell|make|manufacture)\b/i.test(lower)) return true;
+
+      // These indicate category-level ONLY when no specific product is detected
+      if (!detectedProduct) {
+        if (/\b(offers?|have|provide|sell|make|manufacture|available|carry|supply)\b/i.test(lower)) return true;
+        if (/\btell\s+me\s+about\b/i.test(lower)) return true;
+        if (trimmed.split(/\s+/).length <= 6 && FENCING_KEYWORDS.test(lower)) return true;
+      }
+
+      return false;
+    })();
+
+    // If a specific product was detected but the category has multiple products
+    // AND the query is category-level, prefer listing the full category.
+    // Use the product list for matching (avoids category name mismatches
+    // like "Chain Link Fencing" vs "Chain Link Fences").
+    const productIsInCategory = detectedProduct
+      ? categoryMatch.category.products.includes(detectedProduct.name)
+      : true;
+    const shouldListCategory = isCategoryLevelQuery && (
+      !detectedProduct ||
+      (detectedProduct && categoryMatch.category.products.length > 1 && productIsInCategory)
+    );
+
+    if (shouldListCategory) {
+      const productLinks = categoryMatch.category.products.map(pName => {
+        const prod = PRODUCTS.find(pr => pr.name === pName);
+        return prod ? `- [${pName}](${prod.url})` : `- ${pName}`;
+      }).join('\n');
+
+      console.log(
+        `[Guardrails] Category inquiry: "${input.substring(0, 50)}" → category "${categoryMatch.category.name}" (${categoryMatch.category.products.length} products)`
+      );
+
+      return {
+        type: 'product_inquiry',
+        confidence: 0.95,
+        handled: true,
+        response: `**${categoryMatch.category.name} we offer:**\n\n${productLinks}\n\n🔗 Ask about any product for detailed specs!`,
+        detectedProduct: null,
+      };
+    }
+  }
 
   // ── URL request with product (handled) ──
   let isUrlRequest = false;
@@ -657,11 +812,42 @@ export function classifyWithContext(
 
   // ═══════════════════════════════════════════════
   // GUARD 1: If base result is handled deterministically,
-  // NEVER override with chat history context.
+  // NEVER override with chat history context — EXCEPT for
+  // repeated greetings where we want a different response.
   // The deterministic classifier is authoritative for:
-  //   product_list, url_request, greeting, farewell, etc.
+  //   product_list, url_request, farewell, etc.
   // ═══════════════════════════════════════════════
   if (baseResult.handled) {
+    // Special case: Don't repeat the same welcome message for follow-up social messages
+    // like "how are you?" after the initial greeting was already sent.
+    if (baseResult.type === 'greeting' && chatHistory.length > 0) {
+      const hasGreetingHistory = chatHistory.some(m =>
+        m.role === 'assistant' && m.content.includes('Welcome to **Hitech Fence & Steel**')
+      );
+      if (hasGreetingHistory) {
+        const lower = input.trim().toLowerCase();
+        const isSocialGreeting = /^(how\s+are\s+you|how\s+r\s+u|how\s+do\s+you\s+do|how's\s+it\s+going)\b/i.test(lower);
+
+        if (isSocialGreeting) {
+          return {
+            type: 'greeting',
+            confidence: 0.9,
+            handled: true,
+            response: `I'm doing great, thank you for asking! 😊 I'm here and ready to help you with any fencing, gates, or steel questions. What would you like to know?`,
+            detectedProduct: null,
+          };
+        }
+
+        // For repeated simple greetings ("hi", "hello" again), give a shorter response
+        return {
+          type: 'greeting',
+          confidence: 0.9,
+          handled: true,
+          response: `Hello again! 👋 How can I assist you with our fencing solutions today?`,
+          detectedProduct: null,
+        };
+      }
+    }
     return baseResult;
   }
 
